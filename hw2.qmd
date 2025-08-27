@@ -1,0 +1,122 @@
+---
+title: "Programming in BaseR"
+format: html
+editor: visual
+---
+
+# Task 1
+
+1.  Creating two vectors. One vector corresponds to the pre measurements and one to the post measurements.
+
+```{r}
+pre <- c(120, 151, 125, 126, 115, 132, 132, 129, 134, 139, 127, 122, 127, 135, 133, 128, 147, 138, 140, 132)
+post <- c(127, 145, 135, 122, 115, 122, 123, 126, 126, 129, 132, 146, 120, 114, 121, 120, 128, 120, 133, 115)
+
+
+```
+
+2.   Assigning names to the vectors.
+
+```{r}
+names(pre) <- c(paste("Subject", 1:20, sep = "_"))
+
+names(post) <- c(paste("Subject", 1:20, sep = "_"))
+
+```
+
+3.  Calculating change in blood pressure.
+
+```{r}
+bp_change <-pre-post
+```
+
+4.  Finding mean change in blood pressure.
+
+```{r}
+mean(bp_change)
+```
+
+5.  Determining which subjects had a decrease in blood pressure.
+
+```{r}
+which(bp_change>0,useNames=True)
+```
+
+6.  Subsetting vector so that it only returns those with a positive change in blood pressure.
+
+```{r}
+pos_bp_change <- bp_change[bp_change>0]
+pos_bp_change
+```
+
+7.  Average change blood pressure among those who saw a decrease.
+
+```{r}
+mean(pos_bp_change)
+```
+
+# Task 2
+
+1.   Creating a dataframe.
+
+```{r}
+df <- data.frame(patient = names(pre), pre_bp=pre, post_bp=post, diff_bp= bp_change)
+
+# removing the rownames, they are redundent along with the patient column. 
+rownames(df)<- NULL 
+df
+
+```
+
+2.  Only rows where diff_bp is negative.
+
+```{r}
+df[df$diff_bp<0,]
+```
+
+3.  Adding a new column to the dataframe that contains booleans of whether or not the subject's post_bp was under 120.
+
+```{r}
+df$below_120 <- df$post_bp<120
+df
+```
+
+4.  Printing the data frame nicely.
+
+```{r}
+knitr::kable(df)
+```
+
+# Task 3
+
+1.  Creating a new dataframe.
+
+```{r}
+pre2 <- c(138, 135, 147, 117, 152, 134, 114, 121, 131, 130)
+post2 <- c(105, 136, 123, 130, 134, 143, 135, 139, 120, 124)
+
+df2 <-data.frame(patients = c(paste("Subject", 1:20, sep = "_")), pre_bp=pre2, post_bp=post2, diff_bp=pre2-post2, below_120=post2<120)
+
+df2
+```
+
+2.  Creating a list with both dataframes.
+
+```{r}
+treatment_list <- list(treatment = df, placebo=df2)
+
+```
+
+3.  Accessing the first element of the list in three different ways.
+
+```{r}
+treatment_list[1]
+treatment_list["treatment"]
+treatment_list[[1]]
+```
+
+4.  Accessing the pre_bbp column of the placebo dataframe.
+
+```{r}
+treatment_list[["placebo"]]$pre_bp
+```
